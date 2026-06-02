@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Inter";
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(125, 211, 252, 0.34), transparent 22rem),
+    radial-gradient(circle at 82% 6%, rgba(200, 245, 221, 0.18), transparent 24rem),
+    radial-gradient(circle at 48% 92%, rgba(255, 211, 110, 0.12), transparent 22rem),
+    linear-gradient(180deg, #08111f 0%, #102033 42%, #182a42 72%, #dff3ff 100%);
+  color: #eef8ff;
+  margin: 0;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.78) 0 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(127, 213, 255, 0.46) 0 1px, transparent 1.8px);
+  background-position:
+    0 0,
+    32px 48px;
+  background-size:
+    120px 120px,
+    180px 180px;
+  opacity: 0.34;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(14, 165, 233, 0.45);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #bce8ff;
+}
+
+.snowflake {
+  animation: snowfall linear infinite;
+  filter: drop-shadow(0 0 8px rgba(188, 232, 255, 0.9));
+}
+
+@keyframes snowfall {
+  from {
+    transform: translate3d(var(--snow-x), -10vh, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(calc(var(--snow-x) + var(--snow-drift)), 110vh, 0) rotate(360deg);
+  }
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(238, 248, 255, 0.88), rgba(210, 236, 250, 0.7));
+  border: 1px solid rgba(188, 232, 255, 0.42);
+  box-shadow: 0 24px 70px rgba(2, 8, 23, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(22px);
+}
+
+.soft-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #7fd5ff transparent;
+}
+
+.soft-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.soft-scrollbar::-webkit-scrollbar-thumb {
+  background: #7fd5ff;
+  border-radius: 999px;
+}
